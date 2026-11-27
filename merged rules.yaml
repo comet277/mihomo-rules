@@ -1,0 +1,85 @@
+proxy-groups:
+  - name: HK
+    type: select
+    include-all-proxies: true
+    filter: '(?i)香港|🇭🇰|(?<![a-z])(?:HK|Hong[ _-]*Kong)(?![a-z])'
+
+  - name: JP
+    type: select
+    include-all-proxies: true
+    filter: '(?i)日本|🇯🇵|(?<![a-z])(?:JP|Japan)(?![a-z])'
+
+  - name: SG
+    type: select
+    include-all-proxies: true
+    filter: '(?i)新加坡|🇸🇬|(?<![a-z])(?:SG|Singapore)(?![a-z])'
+
+  - name: US
+    type: select
+    include-all-proxies: true
+    filter: '(?i)美国|🇺🇸|(?<![a-z])(?:USA?|United[ _-]*States)(?![a-z])'
+
+  - name: TW
+    type: select
+    include-all-proxies: true
+    filter: '(?i)台湾|🇹🇼|(?<![a-z])(?:TW|Taiwan)(?![a-z])'
+
+  - name: Others
+    type: select
+    include-all-proxies: true
+    exclude-filter: >-
+      (?ix) ^\s*(?:Traffic|Expire)\s*:
+      | 香港 | 🇭🇰 | (?<![a-z])(?:HK|Hong[ _-]*Kong)(?![a-z])
+      | 日本 | 🇯🇵 | (?<![a-z])(?:JP|Japan)(?![a-z])
+      | 新加坡 | 🇸🇬 | (?<![a-z])(?:SG|Singapore)(?![a-z])
+      | 美国 | 🇺🇸 | (?<![a-z])(?:USA?|United[ _-]*States)(?![a-z])
+      | 台湾 | 🇹🇼 | (?<![a-z])(?:TW|Taiwan)(?![a-z])
+
+  - name: Google
+    type: select
+    proxies: &application-proxies
+      - Proxies
+      - HK
+      - JP
+      - SG
+      - US
+      - TW
+      - Others
+      - DIRECT
+
+  - name: Microsoft
+    type: select
+    proxies: *application-proxies
+
+  - name: Apple
+    type: select
+    proxies: *application-proxies
+
+  - name: Paypal
+    type: select
+    proxies: *application-proxies
+
+  - name: AI
+    type: select
+    proxies: *application-proxies
+
+  - name: Proxies
+    type: select
+    include-all-proxies: true
+    filter: 
+    proxies:
+      - HK
+      - JP
+      - SG
+      - US
+      - TW
+      - Others
+      - DIRECT
+
+  - name: Final
+    type: select
+    proxies:
+      - Proxies
+      - DIRECT
+
+rules: []
