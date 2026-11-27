@@ -1,3 +1,5 @@
+find-process-mode: strict
+
 proxy-groups:
   - name: HK
     type: select
@@ -28,7 +30,7 @@ proxy-groups:
     type: select
     include-all-proxies: true
     exclude-filter: >-
-      (?ix) ^\s*(?:Traffic|Expire)\s*:
+      (?ix) ^\s*(?:Traffic|Expire|套餐|官网|官方|流量|到期)\s*:
       | 香港 | 🇭🇰 | (?<![a-z])(?:HK|Hong[ _-]*Kong)(?![a-z])
       | 日本 | 🇯🇵 | (?<![a-z])(?:JP|Japan)(?![a-z])
       | 新加坡 | 🇸🇬 | (?<![a-z])(?:SG|Singapore)(?![a-z])
@@ -63,6 +65,10 @@ proxy-groups:
     type: select
     proxies: *application-proxies
 
+  - name: Steam
+    type: select
+    proxies: *application-proxies
+
   - name: Proxies
     type: select
     include-all-proxies: true
@@ -82,4 +88,105 @@ proxy-groups:
       - Proxies
       - DIRECT
 
-rules: []
+rules:
+  # 回环、局域网域名和常用私网网段优先直连
+  - GEOSITE,private,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+  - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+
+  # 游戏进程
+  - PROCESS-NAME,FSD-Win64-Shipping.exe,DIRECT
+
+  # 国内应用进程直连
+  - PROCESS-NAME,QQ.exe,DIRECT
+  - PROCESS-NAME,Weixin.exe,DIRECT
+  - PROCESS-NAME,WeixinExt.exe,DIRECT
+  - PROCESS-NAME,WeChat.exe,DIRECT
+  - PROCESS-NAME,WeChatAppEx.exe,DIRECT
+  - PROCESS-NAME,QQMusic.exe,DIRECT
+  - PROCESS-NAME,QQMusicAgent.exe,DIRECT
+  - PROCESS-NAME,QQMusicService.exe,DIRECT
+  - PROCESS-NAME,QQMusicSvr.exe,DIRECT
+  - PROCESS-NAME,wemeetapp.exe,DIRECT
+  - PROCESS-NAME,CapCut.exe,DIRECT
+  - PROCESS-NAME,CapCutService.exe,DIRECT
+  - PROCESS-NAME,oopz.exe,DIRECT
+  - PROCESS-NAME,oopz-runner.exe,DIRECT
+  - PROCESS-NAME,oopz_webview_runner.exe,DIRECT
+  - PROCESS-NAME,oopz-overlay2.exe,DIRECT
+  - PROCESS-NAME-WILDCARD,oopz_proxy_launcher*.exe,DIRECT
+  - PROCESS-NAME,ToDesk.exe,DIRECT
+  - PROCESS-NAME,UPDF.exe,DIRECT
+  - PROCESS-NAME,YoudaoDict.exe,DIRECT
+  - PROCESS-NAME,YodaoDict.exe,DIRECT
+  - PROCESS-NAME,YoudaoDictHelper.exe,DIRECT
+  - PROCESS-NAME,YoudaoDesktopHelper.exe,DIRECT
+  - PROCESS-NAME,YoudaoProxyServer.exe,DIRECT
+  - PROCESS-NAME,zotero.exe,DIRECT
+  - PROCESS-NAME,BaiduNetdisk.exe,DIRECT
+  - PROCESS-NAME,BaiduNetdiskHost.exe,DIRECT
+  - PROCESS-NAME,BaiduNetdiskRender.exe,DIRECT
+  - PROCESS-NAME,BaiduNetdiskUnite.exe,DIRECT
+  - PROCESS-NAME,YunUtilityService.exe,DIRECT
+  - PROCESS-NAME,LenovoPcManager.exe,DIRECT
+  - PROCESS-NAME,LenovoPcManagerService.exe,DIRECT
+  - PROCESS-NAME,LenovoSmartService.exe,DIRECT
+
+  # 微软进程直连
+  - PROCESS-NAME,OneDrive.exe,DIRECT
+  - PROCESS-NAME,OneDrive.App.exe,DIRECT
+  - PROCESS-NAME,OneDriveStandaloneUpdater.exe,DIRECT
+  - PROCESS-NAME,OneDriveUpdaterService.exe,DIRECT
+  - PROCESS-NAME,FileCoAuth.exe,DIRECT
+  - PROCESS-NAME,OfficeClickToRun.exe,DIRECT
+  - PROCESS-NAME,WINWORD.EXE,DIRECT
+  - PROCESS-NAME,EXCEL.EXE,DIRECT
+  - PROCESS-NAME,POWERPNT.EXE,DIRECT
+  - PROCESS-NAME,ONENOTE.EXE,DIRECT
+  - PROCESS-NAME,OUTLOOK.EXE,DIRECT
+  - PROCESS-NAME,olk.exe,DIRECT
+  - PROCESS-NAME,ms-teams.exe,DIRECT
+  - PROCESS-NAME,Teams.exe,DIRECT
+  - PROCESS-NAME,WinStore.App.exe,DIRECT
+
+  # AI进程
+  - PROCESS-NAME,ChatGPT.exe,AI
+  - PROCESS-NAME,Antigravity.exe,AI
+  - PROCESS-NAME,Antigravity IDE.exe,AI
+  - PROCESS-PATH-WILDCARD,*\antigravity\resources\bin\language_server.exe,AI
+  - PROCESS-NAME,claude.exe,AI
+
+  # Steam进程
+  - PROCESS-NAME,steam.exe,Steam
+  - PROCESS-NAME,steamwebhelper.exe,Steam
+  - PROCESS-NAME,SteamService.exe,Steam
+
+  # AI域名
+  - DOMAIN,gemini.google.com,AI
+  - DOMAIN-SUFFIX,chatgpt.com,AI
+  - DOMAIN-SUFFIX,claude.ai,AI
+  - GEOSITE,openai,AI
+  - GEOSITE,anthropic,AI
+  - GEOSITE,google-gemini,AI
+
+  # Steam域名
+  - GEOSITE,steam,Steam
+
+  # 其他应用域名按各自代理组的手动选择分流
+  - GEOSITE,paypal,Paypal
+  - GEOSITE,apple,Apple
+  - GEOSITE,microsoft,Microsoft
+  - GEOSITE,google,Google
+
+  # 中国大陆域名和已知目标 IP 直连
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+
+  # 其余流量由 Final 组决定出口
+  - MATCH,Final
