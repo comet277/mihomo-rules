@@ -1,6 +1,51 @@
 find-process-mode: strict
 
 proxy-groups:
+  - name: Proxies
+    type: select
+    include-all-proxies: true
+    filter: 
+    proxies:
+      - HK
+      - JP
+      - SG
+      - US
+      - TW
+      - Others
+      - DIRECT
+
+  - name: Google
+    type: select
+    proxies: &application-proxies
+      - Proxies
+      - HK
+      - JP
+      - SG
+      - US
+      - TW
+      - Others
+      - DIRECT
+
+  - name: AI
+    type: select
+    proxies: *application-proxies
+
+  - name: Steam
+    type: select
+    proxies: *application-proxies
+
+  - name: Microsoft
+    type: select
+    proxies: *application-proxies
+
+  - name: Apple
+    type: select
+    proxies: *application-proxies
+
+  - name: Paypal
+    type: select
+    proxies: *application-proxies
+
   - name: HK
     type: select
     include-all-proxies: true
@@ -37,51 +82,6 @@ proxy-groups:
       | 美国 | 🇺🇸 | (?<![a-z])(?:USA?|United[ _-]*States)(?![a-z])
       | 台湾 | 🇹🇼 | (?<![a-z])(?:TW|Taiwan)(?![a-z])
 
-  - name: Google
-    type: select
-    proxies: &application-proxies
-      - Proxies
-      - HK
-      - JP
-      - SG
-      - US
-      - TW
-      - Others
-      - DIRECT
-
-  - name: Microsoft
-    type: select
-    proxies: *application-proxies
-
-  - name: Apple
-    type: select
-    proxies: *application-proxies
-
-  - name: Paypal
-    type: select
-    proxies: *application-proxies
-
-  - name: AI
-    type: select
-    proxies: *application-proxies
-
-  - name: Steam
-    type: select
-    proxies: *application-proxies
-
-  - name: Proxies
-    type: select
-    include-all-proxies: true
-    filter: 
-    proxies:
-      - HK
-      - JP
-      - SG
-      - US
-      - TW
-      - Others
-      - DIRECT
-
   - name: Final
     type: select
     proxies:
@@ -101,6 +101,7 @@ rules:
   - IP-CIDR6,fe80::/10,DIRECT,no-resolve
 
   # 游戏进程
+  - AND,((PROCESS-NAME,FSD-Win64-Shipping.exe),(DOMAIN,thumb.modcdn.io)),Steam
   - PROCESS-NAME,FSD-Win64-Shipping.exe,DIRECT
 
   # 国内应用进程直连
