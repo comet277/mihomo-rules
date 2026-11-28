@@ -139,7 +139,25 @@ rules:
   - PROCESS-NAME,LenovoPcManagerService.exe,DIRECT
   - PROCESS-NAME,LenovoSmartService.exe,DIRECT
 
-  # 微软进程直连
+  # AI进程
+  - PROCESS-NAME,ChatGPT.exe,AI
+  - PROCESS-NAME,Antigravity.exe,AI
+  - PROCESS-NAME,Antigravity IDE.exe,AI
+  - PROCESS-PATH-WILDCARD,*\antigravity\resources\bin\language_server.exe,AI
+  - PROCESS-NAME,claude.exe,AI
+
+# Git 进程
+  - PROCESS-NAME,git.exe,Proxies
+  - PROCESS-NAME,git-remote-http.exe,Proxies
+  - PROCESS-NAME,git-remote-https.exe,Proxies
+  - PROCESS-NAME,git-lfs.exe,Proxies
+
+  # Steam进程
+  - PROCESS-NAME,steam.exe,Steam
+  - PROCESS-NAME,steamwebhelper.exe,Steam
+  - PROCESS-NAME,SteamService.exe,Steam
+
+  # 微软进程
   - PROCESS-NAME,OneDrive.exe,DIRECT
   - PROCESS-NAME,OneDrive.App.exe,DIRECT
   - PROCESS-NAME,OneDriveStandaloneUpdater.exe,DIRECT
@@ -156,18 +174,6 @@ rules:
   - PROCESS-NAME,Teams.exe,DIRECT
   - PROCESS-NAME,WinStore.App.exe,DIRECT
 
-  # AI进程
-  - PROCESS-NAME,ChatGPT.exe,AI
-  - PROCESS-NAME,Antigravity.exe,AI
-  - PROCESS-NAME,Antigravity IDE.exe,AI
-  - PROCESS-PATH-WILDCARD,*\antigravity\resources\bin\language_server.exe,AI
-  - PROCESS-NAME,claude.exe,AI
-
-  # Steam进程
-  - PROCESS-NAME,steam.exe,Steam
-  - PROCESS-NAME,steamwebhelper.exe,Steam
-  - PROCESS-NAME,SteamService.exe,Steam
-
   # AI域名
   - DOMAIN,gemini.google.com,AI
   - DOMAIN-SUFFIX,chatgpt.com,AI
@@ -179,7 +185,12 @@ rules:
   # Steam域名
   - GEOSITE,steam,Steam
 
-  # 其他应用域名按各自代理组的手动选择分流
+  # GitHub域名
+  - DOMAIN-SUFFIX,github.com,Proxies
+  - DOMAIN-SUFFIX,githubusercontent.com,Proxies
+  - GEOSITE,github,Proxies
+
+  # 其他应用域名
   - GEOSITE,paypal,Paypal
   - GEOSITE,apple,Apple
   - GEOSITE,microsoft,Microsoft
