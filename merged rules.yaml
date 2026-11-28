@@ -152,6 +152,16 @@ rules:
   - PROCESS-NAME,git-remote-https.exe,Proxies
   - PROCESS-NAME,git-lfs.exe,Proxies
 
+  # Steam下载服务
+  - DOMAIN-SUFFIX,steamcontent.com,DIRECT
+  - DOMAIN,dl.steam.clngaa.com,DIRECT
+  - DOMAIN,st.dl.bscstorage.net,DIRECT
+  - DOMAIN,st.dl.eccdnx.com,DIRECT
+  - DOMAIN,st.dl.pinyuncloud.com,DIRECT
+  - DOMAIN,steampipe.akamaized.net,DIRECT
+  - DOMAIN,steampipe-kr.akamaized.net,DIRECT
+  - DOMAIN,steampipe-partner.akamaized.net,DIRECT
+
   # Steam进程
   - PROCESS-NAME,steam.exe,Steam
   - PROCESS-NAME,steamwebhelper.exe,Steam
