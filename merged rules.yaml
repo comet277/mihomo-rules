@@ -46,6 +46,10 @@ proxy-groups:
     type: select
     proxies: *application-proxies
 
+  - name: Cloudflare
+    type: select
+    proxies: *application-proxies
+
   - name: HK
     type: select
     include-all-proxies: true
@@ -199,6 +203,30 @@ rules:
   - DOMAIN-SUFFIX,github.com,Proxies
   - DOMAIN-SUFFIX,githubusercontent.com,Proxies
   - GEOSITE,github,Proxies
+
+  #自定义域名
+  - DOMAIN-KEYWORD,girigirilove,DIRECT
+
+  #cloudflare域名
+  - DOMAIN-SUFFIX,cloudflare.com,Cloudflare
+  - DOMAIN-SUFFIX,dnstest.dev,Cloudflare
+  - DOMAIN-SUFFIX,cloudflarechallenge.com,Cloudflare
+  - DOMAIN-SUFFIX,cloudflare.net,Cloudflare
+  - DOMAIN-SUFFIX,cloudflarestatus.com,Cloudflare
+  - DOMAIN-SUFFIX,cloudflare-dns.com,Cloudflare
+  - DOMAIN-SUFFIX,one.one.one,Cloudflare
+  - DOMAIN-SUFFIX,cloudflareinsights.com,Cloudflare
+  - DOMAIN-SUFFIX,cloudflareclient.com,Cloudflare
+
+# 国外常见网站
+  - GEOSITE,twitter,Proxies
+  - GEOSITE,telegram,Proxies
+  - GEOSITE,instagram,Proxies
+  - GEOSITE,pixiv,Proxies
+  - GEOSITE,facebook,Proxies
+  - GEOSITE,reddit,Proxies
+  - GEOSITE,discord,Proxies
+  - GEOSITE,wikimedia,Proxies
 
   # 其他应用域名
   - GEOSITE,paypal,Paypal
