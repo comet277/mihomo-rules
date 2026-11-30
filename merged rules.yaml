@@ -4,7 +4,7 @@ proxy-groups:
   - name: Proxies
     type: select
     include-all-proxies: true
-    filter: 
+    exclude-filter: '(?ix) ^\s*(?:Traffic|Expire|套餐|官网|官方|流量|到期)\s*'
     proxies:
       - HK
       - JP
